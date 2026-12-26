@@ -219,9 +219,19 @@ all three projects' PITFALLS.md: change it in all three together.
   the device mode off.
 - Per-notch notifications were rejected by the user: one notification after
   the wheel rests (70 polls).
-- Volume control in the PS (impose) menu of the XMB was rejected as too risky
-  (basic_plugins.sprx, 5 fixed item slots). Touchpad control rejected: the
-  project must work with any controller.
+- Volume control in the PS (impose) menu of the XMB: postponed by the user
+  (2026-12-24 and again 2026-12-27). Findings (4.84, decrypted
+  `basic_plugins.prx`, TOC `0x58f10`): the menu is built on every open by
+  `FUN_1996c` from 5 fixed RCO widgets (`impose_menu_item_0..4`, globals
+  `0x51d74..0x51d84`, list `0x51d44`, count `0x51d58`, cursor `0x51854`); in
+  the XMB at most 3 are used (the "Quit Game" slot `0x51d74` is free). X is a
+  fixed if-chain in text (`FUN_1ae90`, called directly), so an entry needs a
+  hook in the menu's callback OPD tables in writable data (`0x504ac`,
+  `0x5058c`). A patched copy on the HDD via Cobra `sys_map_path` does not
+  work: measured after a cold boot, VSH loads `basic_plugins.sprx` (module
+  slot 7) before the boot plugins (slot 9+); it is only reloaded when a game
+  starts. An earlier mapping would need a Cobra kernel plugin (unproven).
+  Touchpad control rejected: the project must work with any controller.
 - `vshtask_notify` has no duration parameter (display time is the XMB's);
   a shorter notification is an open point.
 - PS2 wheel: only report id `0x52` (Kraken V3 format). Other headsets use the
