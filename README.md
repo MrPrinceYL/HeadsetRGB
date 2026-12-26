@@ -124,7 +124,7 @@ unpacked.
    headset as **output device**.
 5. Turn the wheel: after a moment the level is shown.
 
-### 3. HeadsetRGB (optional)
+### 3. HeadsetRGB App(optional)
 
 1. Copy `ps3_ready/packages/HeadsetRGB.pkg` into `dev_hdd0/packages/` on the
    PS3, or onto a USB stick.
