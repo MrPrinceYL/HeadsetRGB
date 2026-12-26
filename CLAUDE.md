@@ -1,9 +1,9 @@
 # CLAUDE.md
 
-PS3-Headset-Output: a VSH plugin for PS3 CFW that sends all system audio
+HeadsetRGB: a VSH plugin for PS3 CFW that sends all system audio
 (XMB, games, videos, apps) to a USB headset, silences the TV while it is
 connected and reads the headset's volume wheel. No addresses of one firmware
-in the plugin: it is meant for other CFW versions too (tested: 4.84 only; 4.93: `sys_audio.sprx` is byte-identical). Independent of PS3-Dualsense (`E:\PS3-Dualsense`, controllers only):
+in the plugin: it is meant for other CFW versions too (tested: 4.84 only; 4.93: `sys_audio.sprx` is byte-identical). Independent of DualBridge (`E:\PS3-Dualsense`, controllers only):
 no shared code, no shared files on the console. The headset's lighting is set
 in the HeadsetRGB app (`app/`, headset part of OpenRGB). Optional PS2
 emulator patch in `ps2_netemu/`. A third project, PS3-PS2NetEMU-MCSlots
@@ -22,7 +22,7 @@ of what each project uses in the XMB and in the emulator, past findings.
 - Before a change: proven cause, a list of everything it affects, a full
   revert if the test fails.
 - Test every change on the console before pushing. Push only to `origin`
-  (`MrPrinceYL/PS3-Headset-Output`). No release until the user says so.
+  (`MrPrinceYL/HeadsetRGB`). No release until the user says so.
 - Never commit the Sony SDK, `re/`, decrypted or patched Sony binaries
   (`sys_audio`, `ps2_netemu`, VSH dumps), scetool keys or `*.7z`.
 - Do not run the SDK's executables yourself: the user runs the build
@@ -121,7 +121,7 @@ wsl.exe -d Ubuntu -u root -- bash -lc 'export PS3DEV=/usr/local/ps3dev PSL1GHT=/
 
 - `src/hsne.c` + `hsnestart.S` + `hsne.ld` -> `hsne.bin`, linked at
   `0x2F0000` (top of the zero tail `0x2900AC..0x2FF940` of the emulator's
-  text segment; PS3-Dualsense's menu code sits at its bottom from
+  text segment; DualBridge's menu code sits at its bottom from
   `0x290100`). Build in WSL: `export PS3DEV=/usr/local/ps3dev; make` in
   `ps2_netemu/src` (the check refuses TOC/.rodata/.data use: r2 is the
   emulator's TOC). Text is read only at run time.
@@ -132,7 +132,7 @@ wsl.exe -d Ubuntu -u root -- bash -lc 'export PS3DEV=/usr/local/ps3dev PSL1GHT=/
   `0x60..0x6B`.
 - State: one heap block (`struct hs`, first headset probe, usbd thread),
   its address at `0x31753F8` (.bss, zeroed at start; Cobra's payload_vars
-  at `0x3174478` reach about +0x828, PS3-Dualsense's nex state is
+  at `0x3174478` reach about +0x828, DualBridge's nex state is
   `0x3175400..0x3175478`).
 - TV mute: `FUN_126008(1)` (OPD `0x723920`) sets SPU2 LS `0x35150`: the SPE
   gives the audio hardware a cleared 4 KiB buffer (EA `0x800004000`)
@@ -141,12 +141,12 @@ wsl.exe -d Ubuntu -u root -- bash -lc 'export PS3DEV=/usr/local/ps3dev PSL1GHT=/
   detach. Every emulator function used is checked by the installer (`USED` in
   `hs_netemu_patch.py`: keep it equal to the `NE_OPD_*` list).
 - Installer `make_hs_netemu.py`: patches the live emulator as it is
-  (original, or with the PS3-Dualsense and/or MC Slots patches), refuses an
-  old PS3-Dualsense build with its own headset driver (patch H, `0x5ED58`
+  (original, or with the DualBridge and/or MC Slots patches), refuses an
+  old DualBridge build with its own headset driver (patch H, `0x5ED58`
   taken) or with its own "Assign Slots" (v3.1.8). Backup of the previous file:
   `/dev_hdd0/plugins/ps2_netemu_before_headset.self`.
-- The three PS2 emulator patches (PS3-Dualsense, PS3-PS2NetEMU-MCSlots,
-  PS3-Headset-Output) share `ps2_netemu/netemu_chain.py`, byte-identical in
+- The three PS2 emulator patches (DualBridge, PS3-PS2NetEMU-MCSlots,
+  HeadsetRGB) share `ps2_netemu/netemu_chain.py`, byte-identical in
   all three repos: install, update and remove in any order. Change it only
   in all three together and keep every project working with the others'
   released versions (version table and rules: PITFALLS, "Shared PS2 emulator

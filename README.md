@@ -1,30 +1,30 @@
 <div align="center">
 
-# PS3 Headset Output w/ HeadsetRGB
+# HeadsetRGB
 
 <img src="app/ICON0.PNG" alt="HeadsetRGB icon" width="320">
 
 **Every sound of the PS3 in your USB headset, and its lighting set on the PS3.**
 
-[![Release](https://img.shields.io/github/v/release/MrPrinceYL/PS3-Headset-Output?color=2FAF36)](https://github.com/MrPrinceYL/PS3-Headset-Output/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/MrPrinceYL/PS3-Headset-Output/total?color=2FAF36)](https://github.com/MrPrinceYL/PS3-Headset-Output/releases)
+[![Release](https://img.shields.io/github/v/release/MrPrinceYL/HeadsetRGB?color=2FAF36)](https://github.com/MrPrinceYL/HeadsetRGB/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/MrPrinceYL/HeadsetRGB/total?color=2FAF36)](https://github.com/MrPrinceYL/HeadsetRGB/releases)
 [![Platform](https://img.shields.io/badge/Platform-PS3_CFW_(Cobra)-orange.svg)](#installation)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](LICENSE)
 
-[Features](#features) · [HeadsetRGB](#headsetrgb) · [Installation](#installation) · [Supported headsets](#supported-headsets) · [Help](#help)
+[Features](#features) · [The app](#the-app) · [Installation](#installation) · [Supported headsets](#supported-headsets) · [Help](#help)
 
 </div>
 
 ---
 
 The PS3 gives a third-party headset voice chat only: "all audio to the headset"
-is reserved for Sony's own ones. This project lifts that limit. It has three
+is reserved for Sony's own ones. HeadsetRGB lifts that limit. It has three
 parts, and only the first one is required:
 
 | Part | What it does |
 |---|---|
 | **Plugin** (`headset_output.sprx`) | All sound of the XMB, PS3 games, videos and apps in the headset, TV silent, volume wheel |
-| **HeadsetRGB** (app) | Sets the headset's lighting on the PS3 |
+| **App** (`HeadsetRGB.pkg`) | Sets the headset's lighting on the PS3 |
 | **PS2 patch** (`ps2_netemu`) | The same for PS2 games |
 
 > [!CAUTION]
@@ -52,7 +52,7 @@ parts, and only the first one is required:
 
 ---
 
-## HeadsetRGB
+## The app
 
 The headset part of [OpenRGB](https://github.com/CalcProgrammer1/OpenRGB) as a
 PS3 app: no PC needed to change the headset's color.
@@ -97,7 +97,7 @@ copy it to `dev_hdd0/tmp/` on the PS3 (100 MB at most).
 
 You need a PS3 with a CFW with **Cobra** and **webMAN MOD**, a PC in the same
 network, a USB headset, and the ZIP file of the
-[latest release](https://github.com/MrPrinceYL/PS3-Headset-Output/releases/latest),
+[latest release](https://github.com/MrPrinceYL/HeadsetRGB/releases/latest),
 unpacked.
 
 ### 1. Connect to the PS3
@@ -157,16 +157,15 @@ PS3 first and changes nothing if it is a different one.
 5. Plug the headset in and start a PS2 game.
 
 **Together with the other PS2 emulator patches:** the three PS2 emulator
-patches, [PS3-Dualsense](https://github.com/MrPrinceYL/PS3-Dualsense)
-(DualSense), [PS3-PS2NetEMU-MCSlots](https://github.com/MrPrinceYL/PS3-PS2NetEMU-MCSlots)
-("Assign Slots") and [PS3-Headset-Output](https://github.com/MrPrinceYL/PS3-Headset-Output)
+patches, [DualBridge](https://github.com/MrPrinceYL/DualBridge)
+(controllers), [PS3-PS2NetEMU-MCSlots](https://github.com/MrPrinceYL/PS3-PS2NetEMU-MCSlots)
+("Assign Slots") and [HeadsetRGB](https://github.com/MrPrinceYL/HeadsetRGB)
 (headset), work in any combination and in any order. Each installer keeps
 the other patches, and each patch can be updated or removed on its own. The
 PS menu always shows "Headset Volume", "Assign Slots", "Controller Settings".
-Use the latest release of each patch: they are kept compatible with each
-other. If an installer refuses, or another patch is gone after installing,
-one of them is an old release from before the patches could be combined:
-update it to its latest release and run its installer again.
+Use the latest release of each patch. If an installer refuses, or another
+patch is gone after installing, update all of them to their latest release
+and run their installers again.
 
 `remove_hs_netemu.bat` takes exactly this patch out again. Details:
 [`ps2_netemu/README.txt`](ps2_netemu/README.txt).
@@ -231,7 +230,7 @@ not supported either.
 | No headset sound in PS2 games | Install the PS2 patch (Installation, 4) |
 
 The plugin writes what it did to `/dev_hdd0/tmp/headset_output.log`: please add
-it when you [report a problem](https://github.com/MrPrinceYL/PS3-Headset-Output/issues).
+it when you [report a problem](https://github.com/MrPrinceYL/HeadsetRGB/issues).
 
 ### The PS3 no longer starts
 

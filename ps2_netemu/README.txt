@@ -1,5 +1,5 @@
-PS3 Headset Output in PS2 games - installer for the PS2 emulator (ps2_netemu)
-=============================================================================
+HeadsetRGB in PS2 games - installer for the PS2 emulator (ps2_netemu)
+=====================================================================
 
 PS2 games run in the PS3's own PS2 emulator, where the headset_output plugin
 does not run. This installer patches the emulator on your PS3 so a USB
@@ -54,16 +54,15 @@ INSTALL
 
 TOGETHER WITH OTHER PS2 EMULATOR PATCHES
 ----------------------------------------
-The three PS2 emulator patches (PS3-Dualsense: DualSense,
-PS3-PS2NetEMU-MCSlots: "Assign Slots", PS3-Headset-Output: headset) work in
+The three PS2 emulator patches (DualBridge: controllers,
+PS3-PS2NetEMU-MCSlots: "Assign Slots", HeadsetRGB: headset) work in
 any combination and in any order. Each installer keeps the other patches,
 and each patch can be updated or removed on its own. The PS menu always
 shows "Headset Volume", "Assign Slots", "Controller Settings".
 
-Use the latest release of each patch: they are kept compatible with each
-other. If an installer refuses, or another patch is gone after installing,
-one of them is an old release from before the patches could be combined:
-update it to its latest release and run its installer again.
+Use the latest release of each patch. If an installer refuses, or another
+patch is gone after installing, update all of them to their latest release
+and run their installers again.
 
 
 REMOVE
